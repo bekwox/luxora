@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #090909;
+  --color-charcoal: #141414;
+  --color-charcoal-soft: #1b1b1b;
+  --color-gold: #d4af37;
+  --color-gold-light: #e8cc73;
+  --color-gold-deep: #9f7e20;
+  --color-ivory: #f5f2ea;
+  --color-stone-muted: #9e998e;
+}
+
+@layer base {
+  html {
+    background-color: #090909;
+    color: #f5f2ea;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #090909;
+    color: #f5f2ea;
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  /* Accessible visible focus rings in brushed gold */
+  :focus-visible {
+    outline: 2px solid #d4af37;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgba(212, 175, 55, 0.28);
+    color: #ffffff;
+  }
+
+  /* Custom refined dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d0d0d;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2c2820;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.55);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(125deg, #f3dc8a 0%, #d4af37 48%, #a78424 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-gradient-bg {
+  background: linear-gradient(125deg, #e5c665 0%, #d4af37 52%, #b58f28 100%);
+}
+
+.gold-hairline {
+  border-color: rgba(212, 175, 55, 0.2);
+}
+
+.surface-card {
+  background-color: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.surface-card-hover {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.surface-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 175, 55, 0.38);
+  box-shadow: 0 18px 42px -20px rgba(212, 175, 55, 0.22);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes luxFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes luxScalePop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.24);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes luxSlideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes luxToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: luxFadeUp 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-cart-pop {
+  animation: luxScalePop 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-drawer-in {
+  animation: luxSlideInRight 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-toast-in {
+  animation: luxToastIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Custom gold range slider */
+input[type="range"].lux-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: rgba(212, 175, 55, 0.3);
+  border-radius: 999px;
+  outline: none;
+}
+input[type="range"].lux-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #d4af37;
+  border: 2px solid #090909;
+  cursor: pointer;
+  transition: transform 160ms ease;
+}
+input[type="range"].lux-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-cart-pop,
+  .animate-drawer-in,
+  .animate-toast-in,
+  .surface-card-hover {
+    animation: none !important;
+    transition: none !important;
+  }
+}
